@@ -1,0 +1,18 @@
+[
+  {
+    "brand": "Samsung",
+    "model": "Galaxy S23",
+    "price": 79999
+  },
+  {
+    "brand": "Apple",
+    "model": "iPhone 15",
+    "price": 89999
+  },
+  {
+    "brand": "OnePlus",
+    "model": "11R",
+    "price": 45999
+  
+  }
+]

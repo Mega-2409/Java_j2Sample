@@ -1,0 +1,30 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script>
+
+
+let checkEven = new Promise((resolve, reject) => {
+    let number = 3;
+    if (number % 2 === 0) resolve("The number is even!");
+    else reject("The number is odd!");
+});
+checkEven
+    .then((message) => console.log(message)) // On success
+    .catch((error) => console.error(error)) // On failure
+    .finally(  function(){ console.log('finally block executed..')});
+
+
+    </script>
+
+
+</head>
+<body>
+    
+</body>
+</html>

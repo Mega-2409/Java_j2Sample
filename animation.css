@@ -1,0 +1,11 @@
+
+.box{
+    width:100px;
+    height:100px;
+    background:blue;
+    transition: 0.5s;
+}
+.box:hover{
+    background:red;
+    width:150px;
+}

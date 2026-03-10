@@ -1,0 +1,170 @@
+Microsoft Windows [Version 10.0.19045.2006] (c) Microsoft Corporation. All rights reserved. C:\Program Files\MySQL\MySQL Server 8.0\bin>mysql -u root -p Enter password: ******* Welcome to the MySQL monitor. Commands end with ; or \g. Your MySQL connection id is 11 Server version: 8.0.44 MySQL Community Server - GPL Copyright (c) 2000, 2025, Oracle and/or its aAiliates. Oracle is a registered trademark of Oracle Corporation and/or its aAiliates. Other names may be trademarks of their respective owners. Type 'help;' or '\h' for help. Type '\c' to clear the current input statement. mysql> use mydb Database changed mysql> create table deptartment(dno int primary key, dname varchar(20),location varchar(20)); Query OK, 0 rows aAected (0.08 sec) mysql> drop deptartment -> ; ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'deptartment' at line 1 mysql> delete deptartment; ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 1 mysql> truncate deptartment; Query OK, 0 rows aAected (0.03 sec) mysql> create table dept(dno int primary key, dname varchar(20),location varchar(20 -> )); Query OK, 0 rows aAected (0.02 sec) mysql> insert into dept values(10,'Development','Banglore'); Query OK, 1 row aAected (0.01 sec) mysql> insert into dept values(20,'testing','Chennai'); Query OK, 1 row aAected (0.01 sec) mysql> insert into dept values(30,'hr','Mumbai'); Query OK, 1 row aAected (0.00 sec) mysql> insert into dept values(40,'operation','Hyderabad'); Query OK, 1 row aAected (0.00 sec) mysql> insert into dept values(50,'sales','Delhi'); Query OK, 1 row aAected (0.00 sec) mysql> alter table employee add(dno int references dept(dno)); Query OK, 0 rows aAected (0.02 sec) Records: 0 Duplicates: 0 Warnings: 0 mysql> insert into employee values(110,'Javeed',25000,'Trainer',current_date,101,null); ERROR 1136 (21S01): Column count doesn't match value count at row 1 mysql> select * from employee; +-----+--------+-------+-----------+------------+------+-------------+------+ | eid | ename | comm | job | doj | mid | salary_comm | dno | +-----+--------+-------+-----------+------------+------+-------------+------+ | 101 | King | 50000 | President | 2020-12-01 | NULL | 2000 | NULL | | 102 | Smith | 45000 | Manager | 2021-09-23 | 101 | 3000 | NULL | | 103 | Ford | 40000 | Manager | 2022-04-15 | 101 | 3000 | NULL | | 104 | Tom | 30000 | Developer | 2023-10-18 | 102 | 1000 | NULL | | 105 | Scott | 35000 | Developer | 2023-12-25 | 102 | | 106 | Jerry | 25000 | Tester | 2026-01-27 | 103 | 1000 | NULL | 3000 | NULL | | 107 | Ravi | 22000 | Tester | 2026-01-26 | 103 | NULL | NULL | | 108 | Adam | 47000 | Analyst | 2024-01-01 | 101 | NULL | NULL | | 109 | javeed | 47000 | manager | 2024-01-01 | 101 | NULL | NULL | | 110 | anil | NULL | NULL | 2024-01-19 | NULL | NULL | NULL | +-----+--------+-------+-----------+------------+------+-------------+------+ 10 rows in set (0.00 sec) mysql> insert into employee values(111,'Javeed',25000,'Trainer',current_date,101,null,null); Query OK, 1 row aAected (0.00 sec) mysql> update employee set dno=10 where eid in(101,102,104,105); Query OK, 4 rows aAected (0.00 sec) Rows matched: 4 Changed: 4 Warnings: 0 mysql> update employee set dno =20 where eid in(103,106,107); Query OK, 3 rows aAected (0.01 sec) Rows matched: 3 Changed: 3 Warnings: 0 mysql> update employee set dno =30 where eid in(108); Query OK, 1 row aAected (0.00 sec) Rows matched: 1 Changed: 1 Warnings: 0 mysql> select * from employee; +-----+--------+-------+-----------+------------+------+-------------+------+ | eid | ename | comm | job | doj | mid | salary_comm | dno | +-----+--------+-------+-----------+------------+------+-------------+------+ | 101 | King | 50000 | President | 2020-12-01 | NULL | 2000 | 10 | | 102 | Smith | 45000 | Manager | 2021-09-23 | 101 | 3000 | 10 | | 103 | Ford | 40000 | Manager | 2022-04-15 | 101 | 3000 | 20 | | 104 | Tom | 30000 | Developer | 2023-10-18 | 102 | 1000 | 10 | | 105 | Scott | 35000 | Developer | 2023-12-25 | 102 | | 106 | Jerry | 25000 | Tester | 2026-01-27 | 103 | 1000 | 10 | 3000 | 20 | | 107 | Ravi | 22000 | Tester | 2026-01-26 | 103 | NULL | 20 | | 108 | Adam | 47000 | Analyst | 2024-01-01 | 101 | NULL | 30 | | 109 | javeed | 47000 | manager | 2024-01-01 | 101 | NULL | NULL | | 110 | anil | NULL | NULL | 2024-01-19 | NULL | NULL | NULL | | 111 | Javeed | 25000 | Trainer | 2026-01-28 | 101 | NULL | NULL | +-----+--------+-------+-----------+------------+------+-------------+------+ 11 rows in set (0.00 sec) mysql> select * from dept; +-----+-------------+-----------+ | dno | dname | location | +-----+-------------+-----------+ | 10 | Development | Banglore | | 20 | testing | Chennai | | 30 | hr | Mumbai | | 40 | operation | Hyderabad | | 50 | sales | Delhi | +-----+-------------+-----------+ 5 rows in set (0.00 sec) mysql> update employee set dno =30 where eid in(108,111); Query OK, 1 row aAected (0.01 sec) Rows matched: 2 Changed: 1 Warnings: 0 mysql> select eid,ename,comm,job,d.dno,dname from employee e INNER JOIN dept d where e.dno=d.dno; +-----+--------+-------+-----------+-----+-------------+ | eid | ename | comm | job | dno | dname | +-----+--------+-------+-----------+-----+-------------+ | 101 | King | 50000 | President | 10 | Development | | 102 | Smith | 45000 | Manager | 10 | Development | | 103 | Ford | 40000 | Manager | 20 | testing | | 104 | Tom | 30000 | Developer | 10 | Development | | 105 | Scott | 35000 | Developer | 10 | Development | | 106 | Jerry | 25000 | Tester | 20 | testing | | 107 | Ravi | 22000 | Tester | 20 | testing | | 108 | Adam | 47000 | Analyst | 30 | hr | 111 | Javeed | 25000 | Trainer | 30 | hr | | +-----+--------+-------+-----------+-----+-------------+ 9 rows in set (0.00 sec) mysql> select eid,ename,comm,job,d.dno,dname from employee e NATURAL JOIN dept ; ERROR 1054 (42S22): Unknown column 'd.dno' in 'field list' mysql> select eid,ename,comm,job,dno,dname from employee e NATURAL JOIN dept ; +-----+--------+-------+-----------+------+-------------+ | eid | ename | comm | job | dno | dname | +-----+--------+-------+-----------+------+-------------+ | 101 | King | 50000 | President | 10 | Development | | 102 | Smith | 45000 | Manager | 10 | Development | | 103 | Ford | 40000 | Manager | 20 | testing | | 104 | Tom | 30000 | Developer | 10 | Development | | 105 | Scott | 35000 | Developer | 10 | Development | | 106 | Jerry | 25000 | Tester | 20 | testing | | 107 | Ravi | 22000 | Tester | 20 | testing | | 108 | Adam | 47000 | Analyst | 30 | hr | 111 | Javeed | 25000 | Trainer | 30 | hr | | +-----+--------+-------+-----------+------+-------------+ 9 rows in set (0.00 sec) mysql> SELECT E.EID,E.MID,M.EID,M,MID FROM EMPLOYEE E, EMPLOYEE M WHERE E.MID =M.EID; ERROR 1054 (42S22): Unknown column 'M' in 'field list' mysql> SELECT * FROM EMPLOYEE; +-----+--------+-------+-----------+------------+------+-------------+------+ | eid | ename | comm | job | doj | mid | salary_comm | dno | +-----+--------+-------+-----------+------------+------+-------------+------+ | 101 | King | 50000 | President | 2020-12-01 | NULL | 2000 | 10 | | 102 | Smith | 45000 | Manager | 2021-09-23 | 101 | 3000 | 10 | | 103 | Ford | 40000 | Manager | 2022-04-15 | 101 | 3000 | 20 | | 104 | Tom | 30000 | Developer | 2023-10-18 | 102 | 1000 | 10 | | 105 | Scott | 35000 | Developer | 2023-12-25 | 102 | | 106 | Jerry | 25000 | Tester | 2026-01-27 | 103 | 1000 | 10 | 3000 | 20 | | 107 | Ravi | 22000 | Tester | 2026-01-26 | 103 | NULL | 20 | | 108 | Adam | 47000 | Analyst | 2024-01-01 | 101 | NULL | 30 | | 109 | javeed | 47000 | manager | 2024-01-01 | 101 | NULL | NULL | | 110 | anil | NULL | NULL | 2024-01-19 | NULL | NULL | NULL | | 111 | Javeed | 25000 | Trainer | 2026-01-28 | 101 | NULL | 30 | +-----+--------+-------+-----------+------------+------+-------------+------+ 11 rows in set (0.00 sec) mysql> 
+Microsoft Windows [Version 10.0.19045.2006]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Program Files\MySQL\MySQL Server 8.0\bin>my sql -u root -p
+'my' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Program Files\MySQL\MySQL Server 8.0\bin>rps@123
+'rps@123' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Program Files\MySQL\MySQL Server 8.0\bin>mysql -u root -p
+Enter password: *******
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 12
+Server version: 8.0.44 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use mydb;
+Database changed
+mysql> select * from employee;
++-----+--------+-------+-----------+------------+------+-------------+------+
+| eid | ename  | comm  | job       | doj        | mid  | salary_comm | dno  |
++-----+--------+-------+-----------+------------+------+-------------+------+
+| 101 | King   | 50000 | President | 2020-12-01 | NULL |        2000 |   10 |
+| 102 | Smith  | 45000 | Manager   | 2021-09-23 |  101 |        3000 |   10 |
+| 103 | Ford   | 40000 | Manager   | 2022-04-15 |  101 |        3000 |   20 |
+| 104 | Tom    | 30000 | Developer | 2023-10-18 |  102 |        1000 |   10 |
+| 105 | Scott  | 35000 | Developer | 2023-12-25 |  102 |        1000 |   10 |
+| 106 | Jerry  | 25000 | Tester    | 2026-01-27 |  103 |        3000 |   20 |
+| 107 | Ravi   | 22000 | Tester    | 2026-01-26 |  103 |        NULL |   20 |
+| 108 | Adam   | 47000 | Analyst   | 2024-01-01 |  101 |        NULL |   30 |
+| 109 | javeed | 47000 | manager   | 2024-01-01 |  101 |        NULL | NULL |
+| 110 | anil   |  NULL | NULL      | 2024-01-19 | NULL |        NULL | NULL |
+| 111 | Javeed | 25000 | Trainer   | 2026-01-28 |  101 |        NULL |   30 |
++-----+--------+-------+-----------+------------+------+-------------+------+
+11 rows in set (0.00 sec)
+
+mysql> select * from dept;
++-----+-------------+-----------+
+| dno | dname       | location  |
++-----+-------------+-----------+
+|  10 | Development | Banglore  |
+|  20 | testing     | Chennai   |
+|  30 | hr          | Mumbai    |
+|  40 | operation   | Hyderabad |
+|  50 | sales       | Delhi     |
++-----+-------------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> select e.eid , e.mid , m.eid, m.mid from employee e , employee m where e.mid = m.eid;
++-----+------+-----+------+
+| eid | mid  | eid | mid  |
++-----+------+-----+------+
+| 102 |  101 | 101 | NULL |
+| 103 |  101 | 101 | NULL |
+| 104 |  102 | 102 |  101 |
+| 105 |  102 | 102 |  101 |
+| 106 |  103 | 103 |  101 |
+| 107 |  103 | 103 |  101 |
+| 108 |  101 | 101 | NULL |
+| 109 |  101 | 101 | NULL |
+| 111 |  101 | 101 | NULL |
++-----+------+-----+------+
+9 rows in set (0.00 sec)
+
+mysql> select eid,ename,comm, job,d.dno,dname from employee e ,dept d where e.dno !=d.dno;
++-----+--------+-------+-----------+-----+-------------+
+| eid | ename  | comm  | job       | dno | dname       |
++-----+--------+-------+-----------+-----+-------------+
+| 101 | King   | 50000 | President |  50 | sales       |
+| 101 | King   | 50000 | President |  40 | operation   |
+| 101 | King   | 50000 | President |  30 | hr          |
+| 101 | King   | 50000 | President |  20 | testing     |
+| 102 | Smith  | 45000 | Manager   |  50 | sales       |
+| 102 | Smith  | 45000 | Manager   |  40 | operation   |
+| 102 | Smith  | 45000 | Manager   |  30 | hr          |
+| 102 | Smith  | 45000 | Manager   |  20 | testing     |
+| 103 | Ford   | 40000 | Manager   |  50 | sales       |
+| 103 | Ford   | 40000 | Manager   |  40 | operation   |
+| 103 | Ford   | 40000 | Manager   |  30 | hr          |
+| 103 | Ford   | 40000 | Manager   |  10 | Development |
+| 104 | Tom    | 30000 | Developer |  50 | sales       |
+| 104 | Tom    | 30000 | Developer |  40 | operation   |
+| 104 | Tom    | 30000 | Developer |  30 | hr          |
+| 104 | Tom    | 30000 | Developer |  20 | testing     |
+| 105 | Scott  | 35000 | Developer |  50 | sales       |
+| 105 | Scott  | 35000 | Developer |  40 | operation   |
+| 105 | Scott  | 35000 | Developer |  30 | hr          |
+| 105 | Scott  | 35000 | Developer |  20 | testing     |
+| 106 | Jerry  | 25000 | Tester    |  50 | sales       |
+| 106 | Jerry  | 25000 | Tester    |  40 | operation   |
+| 106 | Jerry  | 25000 | Tester    |  30 | hr          |
+| 106 | Jerry  | 25000 | Tester    |  10 | Development |
+| 107 | Ravi   | 22000 | Tester    |  50 | sales       |
+| 107 | Ravi   | 22000 | Tester    |  40 | operation   |
+| 107 | Ravi   | 22000 | Tester    |  30 | hr          |
+| 107 | Ravi   | 22000 | Tester    |  10 | Development |
+| 108 | Adam   | 47000 | Analyst   |  50 | sales       |
+| 108 | Adam   | 47000 | Analyst   |  40 | operation   |
+| 108 | Adam   | 47000 | Analyst   |  20 | testing     |
+| 108 | Adam   | 47000 | Analyst   |  10 | Development |
+| 111 | Javeed | 25000 | Trainer   |  50 | sales       |
+| 111 | Javeed | 25000 | Trainer   |  40 | operation   |
+| 111 | Javeed | 25000 | Trainer   |  20 | testing     |
+| 111 | Javeed | 25000 | Trainer   |  10 | Development |
++-----+--------+-------+-----------+-----+-------------+
+36 rows in set (0.00 sec)
+
+mysql> select eid,ename,comm,job,d.dno,dname from employee e inner join dept d where e.dno =d.dno;
++-----+--------+-------+-----------+-----+-------------+
+| eid | ename  | comm  | job       | dno | dname       |
++-----+--------+-------+-----------+-----+-------------+
+| 101 | King   | 50000 | President |  10 | Development |
+| 102 | Smith  | 45000 | Manager   |  10 | Development |
+| 103 | Ford   | 40000 | Manager   |  20 | testing     |
+| 104 | Tom    | 30000 | Developer |  10 | Development |
+| 105 | Scott  | 35000 | Developer |  10 | Development |
+| 106 | Jerry  | 25000 | Tester    |  20 | testing     |
+| 107 | Ravi   | 22000 | Tester    |  20 | testing     |
+| 108 | Adam   | 47000 | Analyst   |  30 | hr          |
+| 111 | Javeed | 25000 | Trainer   |  30 | hr          |
++-----+--------+-------+-----------+-----+-------------+
+9 rows in set (0.00 sec)
+
+mysql> select eid,ename,comm,job,d.dno,dname from employee e left outer join dept d on e.dno = d.dno;
++-----+--------+-------+-----------+------+-------------+
+| eid | ename  | comm  | job       | dno  | dname       |
++-----+--------+-------+-----------+------+-------------+
+| 101 | King   | 50000 | President |   10 | Development |
+| 102 | Smith  | 45000 | Manager   |   10 | Development |
+| 103 | Ford   | 40000 | Manager   |   20 | testing     |
+| 104 | Tom    | 30000 | Developer |   10 | Development |
+| 105 | Scott  | 35000 | Developer |   10 | Development |
+| 106 | Jerry  | 25000 | Tester    |   20 | testing     |
+| 107 | Ravi   | 22000 | Tester    |   20 | testing     |
+| 108 | Adam   | 47000 | Analyst   |   30 | hr          |
+| 109 | javeed | 47000 | manager   | NULL | NULL        |
+| 110 | anil   |  NULL | NULL      | NULL | NULL        |
+| 111 | Javeed | 25000 | Trainer   |   30 | hr          |
++-----+--------+-------+-----------+------+-------------+
+11 rows in set (0.00 sec)
+
+mysql> select eid,ename,comm,job,d.dno,dname from employee e right outer join dept d on e.dno = d.dno;
++------+--------+-------+-----------+-----+-------------+
+| eid  | ename  | comm  | job       | dno | dname       |
++------+--------+-------+-----------+-----+-------------+
+|  105 | Scott  | 35000 | Developer |  10 | Development |
+|  104 | Tom    | 30000 | Developer |  10 | Development |
+|  102 | Smith  | 45000 | Manager   |  10 | Development |
+|  101 | King   | 50000 | President |  10 | Development |
+|  107 | Ravi   | 22000 | Tester    |  20 | testing     |
+|  106 | Jerry  | 25000 | Tester    |  20 | testing     |
+|  103 | Ford   | 40000 | Manager   |  20 | testing     |
+|  111 | Javeed | 25000 | Trainer   |  30 | hr          |
+|  108 | Adam   | 47000 | Analyst   |  30 | hr          |
+| NULL | NULL   |  NULL | NULL      |  40 | operation   |
+| NULL | NULL   |  NULL | NULL      |  50 | sales       |
++------+--------+-------+-----------+-----+-------------+
+11 rows in set (0.00 sec)
+
+mysql>

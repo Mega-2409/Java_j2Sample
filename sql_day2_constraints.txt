@@ -1,0 +1,596 @@
+Microsoft Windows [Version 10.0.19045.2006]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Program Files\MySQL\MySQL Server 8.0\bin>my sql -u root -p
+'my' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Program Files\MySQL\MySQL Server 8.0\bin>rps@123
+'rps@123' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Program Files\MySQL\MySQL Server 8.0\bin>mysql -u root -p
+Enter password: *******
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 12
+Server version: 8.0.44 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use mydb;
+Database changed
+mysql> select * from employee;
++-----+--------+-------+-----------+------------+------+-------------+------+
+| eid | ename  | comm  | job       | doj        | mid  | salary_comm | dno  |
++-----+--------+-------+-----------+------------+------+-------------+------+
+| 101 | King   | 50000 | President | 2020-12-01 | NULL |        2000 |   10 |
+| 102 | Smith  | 45000 | Manager   | 2021-09-23 |  101 |        3000 |   10 |
+| 103 | Ford   | 40000 | Manager   | 2022-04-15 |  101 |        3000 |   20 |
+| 104 | Tom    | 30000 | Developer | 2023-10-18 |  102 |        1000 |   10 |
+| 105 | Scott  | 35000 | Developer | 2023-12-25 |  102 |        1000 |   10 |
+| 106 | Jerry  | 25000 | Tester    | 2026-01-27 |  103 |        3000 |   20 |
+| 107 | Ravi   | 22000 | Tester    | 2026-01-26 |  103 |        NULL |   20 |
+| 108 | Adam   | 47000 | Analyst   | 2024-01-01 |  101 |        NULL |   30 |
+| 109 | javeed | 47000 | manager   | 2024-01-01 |  101 |        NULL | NULL |
+| 110 | anil   |  NULL | NULL      | 2024-01-19 | NULL |        NULL | NULL |
+| 111 | Javeed | 25000 | Trainer   | 2026-01-28 |  101 |        NULL |   30 |
++-----+--------+-------+-----------+------------+------+-------------+------+
+11 rows in set (0.00 sec)
+
+mysql> select * from dept;
++-----+-------------+-----------+
+| dno | dname       | location  |
++-----+-------------+-----------+
+|  10 | Development | Banglore  |
+|  20 | testing     | Chennai   |
+|  30 | hr          | Mumbai    |
+|  40 | operation   | Hyderabad |
+|  50 | sales       | Delhi     |
++-----+-------------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> select e.eid , e.mid , m.eid, m.mid from employee e , employee m where e.mid = m.eid;
++-----+------+-----+------+
+| eid | mid  | eid | mid  |
++-----+------+-----+------+
+| 102 |  101 | 101 | NULL |
+| 103 |  101 | 101 | NULL |
+| 104 |  102 | 102 |  101 |
+| 105 |  102 | 102 |  101 |
+| 106 |  103 | 103 |  101 |
+| 107 |  103 | 103 |  101 |
+| 108 |  101 | 101 | NULL |
+| 109 |  101 | 101 | NULL |
+| 111 |  101 | 101 | NULL |
++-----+------+-----+------+
+9 rows in set (0.00 sec)
+
+mysql> select eid,ename,comm, job,d.dno,dname from employee e ,dept d where e.dno !=d.dno;
++-----+--------+-------+-----------+-----+-------------+
+| eid | ename  | comm  | job       | dno | dname       |
++-----+--------+-------+-----------+-----+-------------+
+| 101 | King   | 50000 | President |  50 | sales       |
+| 101 | King   | 50000 | President |  40 | operation   |
+| 101 | King   | 50000 | President |  30 | hr          |
+| 101 | King   | 50000 | President |  20 | testing     |
+| 102 | Smith  | 45000 | Manager   |  50 | sales       |
+| 102 | Smith  | 45000 | Manager   |  40 | operation   |
+| 102 | Smith  | 45000 | Manager   |  30 | hr          |
+| 102 | Smith  | 45000 | Manager   |  20 | testing     |
+| 103 | Ford   | 40000 | Manager   |  50 | sales       |
+| 103 | Ford   | 40000 | Manager   |  40 | operation   |
+| 103 | Ford   | 40000 | Manager   |  30 | hr          |
+| 103 | Ford   | 40000 | Manager   |  10 | Development |
+| 104 | Tom    | 30000 | Developer |  50 | sales       |
+| 104 | Tom    | 30000 | Developer |  40 | operation   |
+| 104 | Tom    | 30000 | Developer |  30 | hr          |
+| 104 | Tom    | 30000 | Developer |  20 | testing     |
+| 105 | Scott  | 35000 | Developer |  50 | sales       |
+| 105 | Scott  | 35000 | Developer |  40 | operation   |
+| 105 | Scott  | 35000 | Developer |  30 | hr          |
+| 105 | Scott  | 35000 | Developer |  20 | testing     |
+| 106 | Jerry  | 25000 | Tester    |  50 | sales       |
+| 106 | Jerry  | 25000 | Tester    |  40 | operation   |
+| 106 | Jerry  | 25000 | Tester    |  30 | hr          |
+| 106 | Jerry  | 25000 | Tester    |  10 | Development |
+| 107 | Ravi   | 22000 | Tester    |  50 | sales       |
+| 107 | Ravi   | 22000 | Tester    |  40 | operation   |
+| 107 | Ravi   | 22000 | Tester    |  30 | hr          |
+| 107 | Ravi   | 22000 | Tester    |  10 | Development |
+| 108 | Adam   | 47000 | Analyst   |  50 | sales       |
+| 108 | Adam   | 47000 | Analyst   |  40 | operation   |
+| 108 | Adam   | 47000 | Analyst   |  20 | testing     |
+| 108 | Adam   | 47000 | Analyst   |  10 | Development |
+| 111 | Javeed | 25000 | Trainer   |  50 | sales       |
+| 111 | Javeed | 25000 | Trainer   |  40 | operation   |
+| 111 | Javeed | 25000 | Trainer   |  20 | testing     |
+| 111 | Javeed | 25000 | Trainer   |  10 | Development |
++-----+--------+-------+-----------+-----+-------------+
+36 rows in set (0.00 sec)
+
+mysql> select eid,ename,comm,job,d.dno,dname from employee e inner join dept d where e.dno =d.dno;
++-----+--------+-------+-----------+-----+-------------+
+| eid | ename  | comm  | job       | dno | dname       |
++-----+--------+-------+-----------+-----+-------------+
+| 101 | King   | 50000 | President |  10 | Development |
+| 102 | Smith  | 45000 | Manager   |  10 | Development |
+| 103 | Ford   | 40000 | Manager   |  20 | testing     |
+| 104 | Tom    | 30000 | Developer |  10 | Development |
+| 105 | Scott  | 35000 | Developer |  10 | Development |
+| 106 | Jerry  | 25000 | Tester    |  20 | testing     |
+| 107 | Ravi   | 22000 | Tester    |  20 | testing     |
+| 108 | Adam   | 47000 | Analyst   |  30 | hr          |
+| 111 | Javeed | 25000 | Trainer   |  30 | hr          |
++-----+--------+-------+-----------+-----+-------------+
+9 rows in set (0.00 sec)
+
+mysql> select eid,ename,comm,job,d.dno,dname from employee e left outer join dept d on e.dno = d.dno;
++-----+--------+-------+-----------+------+-------------+
+| eid | ename  | comm  | job       | dno  | dname       |
++-----+--------+-------+-----------+------+-------------+
+| 101 | King   | 50000 | President |   10 | Development |
+| 102 | Smith  | 45000 | Manager   |   10 | Development |
+| 103 | Ford   | 40000 | Manager   |   20 | testing     |
+| 104 | Tom    | 30000 | Developer |   10 | Development |
+| 105 | Scott  | 35000 | Developer |   10 | Development |
+| 106 | Jerry  | 25000 | Tester    |   20 | testing     |
+| 107 | Ravi   | 22000 | Tester    |   20 | testing     |
+| 108 | Adam   | 47000 | Analyst   |   30 | hr          |
+| 109 | javeed | 47000 | manager   | NULL | NULL        |
+| 110 | anil   |  NULL | NULL      | NULL | NULL        |
+| 111 | Javeed | 25000 | Trainer   |   30 | hr          |
++-----+--------+-------+-----------+------+-------------+
+11 rows in set (0.00 sec)
+
+mysql> select eid,ename,comm,job,d.dno,dname from employee e right outer join dept d on e.dno = d.dno;
++------+--------+-------+-----------+-----+-------------+
+| eid  | ename  | comm  | job       | dno | dname       |
++------+--------+-------+-----------+-----+-------------+
+|  105 | Scott  | 35000 | Developer |  10 | Development |
+|  104 | Tom    | 30000 | Developer |  10 | Development |
+|  102 | Smith  | 45000 | Manager   |  10 | Development |
+|  101 | King   | 50000 | President |  10 | Development |
+|  107 | Ravi   | 22000 | Tester    |  20 | testing     |
+|  106 | Jerry  | 25000 | Tester    |  20 | testing     |
+|  103 | Ford   | 40000 | Manager   |  20 | testing     |
+|  111 | Javeed | 25000 | Trainer   |  30 | hr          |
+|  108 | Adam   | 47000 | Analyst   |  30 | hr          |
+| NULL | NULL   |  NULL | NULL      |  40 | operation   |
+| NULL | NULL   |  NULL | NULL      |  50 | sales       |
++------+--------+-------+-----------+-----+-------------+
+11 rows in set (0.00 sec)
+
+mysql> select * from employee;
++-----+--------+-------+-----------+------------+------+-------------+------+
+| eid | ename  | comm  | job       | doj        | mid  | salary_comm | dno  |
++-----+--------+-------+-----------+------------+------+-------------+------+
+| 101 | King   | 50000 | President | 2020-12-01 | NULL |        2000 |   10 |
+| 102 | Smith  | 45000 | Manager   | 2021-09-23 |  101 |        3000 |   10 |
+| 103 | Ford   | 40000 | Manager   | 2022-04-15 |  101 |        3000 |   20 |
+| 104 | Tom    | 30000 | Developer | 2023-10-18 |  102 |        1000 |   10 |
+| 105 | Scott  | 35000 | Developer | 2023-12-25 |  102 |        1000 |   10 |
+| 106 | Jerry  | 25000 | Tester    | 2026-01-27 |  103 |        3000 |   20 |
+| 107 | Ravi   | 22000 | Tester    | 2026-01-26 |  103 |        NULL |   20 |
+| 108 | Adam   | 47000 | Analyst   | 2024-01-01 |  101 |        NULL |   30 |
+| 109 | javeed | 47000 | manager   | 2024-01-01 |  101 |        NULL | NULL |
+| 110 | anil   |  NULL | NULL      | 2024-01-19 | NULL |        NULL | NULL |
+| 111 | Javeed | 25000 | Trainer   | 2026-01-28 |  101 |        NULL |   30 |
++-----+--------+-------+-----------+------------+------+-------------+------+
+11 rows in set (0.00 sec)
+
+mysql> select * from dept;
++-----+-------------+-----------+
+| dno | dname       | location  |
++-----+-------------+-----------+
+|  10 | Development | Banglore  |
+|  20 | testing     | Chennai   |
+|  30 | hr          | Mumbai    |
+|  40 | operation   | Hyderabad |
+|  50 | sales       | Delhi     |
++-----+-------------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> select salary from employee where  ename =ravi;
+ERROR 1054 (42S22): Unknown column 'salary' in 'field list'
+mysql> select comm from employee where  ename =ravi;
+ERROR 1054 (42S22): Unknown column 'ravi' in 'where clause'
+mysql> select comm from employee where  ename ='ravi';
++-------+
+| comm  |
++-------+
+| 22000 |
++-------+
+1 row in set (0.00 sec)
+
+mysql> select * from employee wjere salary>22000;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'salary>22000' at line 1
+mysql> select * from employee where comm >(select salary from employee where ename ='ravi');
+ERROR 1054 (42S22): Unknown column 'salary' in 'field list'
+mysql> select * from employee where comm >(select comm from employee where ename ='ravi');
++-----+--------+-------+-----------+------------+------+-------------+------+
+| eid | ename  | comm  | job       | doj        | mid  | salary_comm | dno  |
++-----+--------+-------+-----------+------------+------+-------------+------+
+| 101 | King   | 50000 | President | 2020-12-01 | NULL |        2000 |   10 |
+| 102 | Smith  | 45000 | Manager   | 2021-09-23 |  101 |        3000 |   10 |
+| 103 | Ford   | 40000 | Manager   | 2022-04-15 |  101 |        3000 |   20 |
+| 104 | Tom    | 30000 | Developer | 2023-10-18 |  102 |        1000 |   10 |
+| 105 | Scott  | 35000 | Developer | 2023-12-25 |  102 |        1000 |   10 |
+| 106 | Jerry  | 25000 | Tester    | 2026-01-27 |  103 |        3000 |   20 |
+| 108 | Adam   | 47000 | Analyst   | 2024-01-01 |  101 |        NULL |   30 |
+| 109 | javeed | 47000 | manager   | 2024-01-01 |  101 |        NULL | NULL |
+| 111 | Javeed | 25000 | Trainer   | 2026-01-28 |  101 |        NULL |   30 |
++-----+--------+-------+-----------+------------+------+-------------+------+
+9 rows in set (0.00 sec)
+
+mysql> select * from employee where comm > any (select comm from employee where ename ='Ravi' or ename ='TOM');
++-----+--------+-------+-----------+------------+------+-------------+------+
+| eid | ename  | comm  | job       | doj        | mid  | salary_comm | dno  |
++-----+--------+-------+-----------+------------+------+-------------+------+
+| 101 | King   | 50000 | President | 2020-12-01 | NULL |        2000 |   10 |
+| 102 | Smith  | 45000 | Manager   | 2021-09-23 |  101 |        3000 |   10 |
+| 103 | Ford   | 40000 | Manager   | 2022-04-15 |  101 |        3000 |   20 |
+| 104 | Tom    | 30000 | Developer | 2023-10-18 |  102 |        1000 |   10 |
+| 105 | Scott  | 35000 | Developer | 2023-12-25 |  102 |        1000 |   10 |
+| 106 | Jerry  | 25000 | Tester    | 2026-01-27 |  103 |        3000 |   20 |
+| 108 | Adam   | 47000 | Analyst   | 2024-01-01 |  101 |        NULL |   30 |
+| 109 | javeed | 47000 | manager   | 2024-01-01 |  101 |        NULL | NULL |
+| 111 | Javeed | 25000 | Trainer   | 2026-01-28 |  101 |        NULL |   30 |
++-----+--------+-------+-----------+------------+------+-------------+------+
+9 rows in set (0.00 sec)
+
+mysql> select * from employee where comm < any (select comm from employee where ename ='Ravi' or ename ='TOM');
++-----+--------+-------+---------+------------+------+-------------+------+
+| eid | ename  | comm  | job     | doj        | mid  | salary_comm | dno  |
++-----+--------+-------+---------+------------+------+-------------+------+
+| 106 | Jerry  | 25000 | Tester  | 2026-01-27 |  103 |        3000 |   20 |
+| 107 | Ravi   | 22000 | Tester  | 2026-01-26 |  103 |        NULL |   20 |
+| 111 | Javeed | 25000 | Trainer | 2026-01-28 |  101 |        NULL |   30 |
++-----+--------+-------+---------+------------+------+-------------+------+
+3 rows in set (0.00 sec)
+
+mysql> select * from employee where comm = any (select comm from employee where ename ='Ravi' or ename ='TOM');
++-----+-------+-------+-----------+------------+------+-------------+------+
+| eid | ename | comm  | job       | doj        | mid  | salary_comm | dno  |
++-----+-------+-------+-----------+------------+------+-------------+------+
+| 104 | Tom   | 30000 | Developer | 2023-10-18 |  102 |        1000 |   10 |
+| 107 | Ravi  | 22000 | Tester    | 2026-01-26 |  103 |        NULL |   20 |
++-----+-------+-------+-----------+------------+------+-------------+------+
+2 rows in set (0.00 sec)
+
+mysql> select * from employee where comm in (select comm from employee where ename ='Ravi' or ename ='TOM');
++-----+-------+-------+-----------+------------+------+-------------+------+
+| eid | ename | comm  | job       | doj        | mid  | salary_comm | dno  |
++-----+-------+-------+-----------+------------+------+-------------+------+
+| 104 | Tom   | 30000 | Developer | 2023-10-18 |  102 |        1000 |   10 |
+| 107 | Ravi  | 22000 | Tester    | 2026-01-26 |  103 |        NULL |   20 |
++-----+-------+-------+-----------+------------+------+-------------+------+
+2 rows in set (0.00 sec)
+
+mysql> select * from employee where comm =all (select comm from employee where ename ='Ravi' or ename ='TOM');
+Empty set (0.00 sec)
+
+mysql> select * from employee where comm >all (select comm from employee where ename ='Ravi' or ename ='TOM');
++-----+--------+-------+-----------+------------+------+-------------+------+
+| eid | ename  | comm  | job       | doj        | mid  | salary_comm | dno  |
++-----+--------+-------+-----------+------------+------+-------------+------+
+| 101 | King   | 50000 | President | 2020-12-01 | NULL |        2000 |   10 |
+| 102 | Smith  | 45000 | Manager   | 2021-09-23 |  101 |        3000 |   10 |
+| 103 | Ford   | 40000 | Manager   | 2022-04-15 |  101 |        3000 |   20 |
+| 105 | Scott  | 35000 | Developer | 2023-12-25 |  102 |        1000 |   10 |
+| 108 | Adam   | 47000 | Analyst   | 2024-01-01 |  101 |        NULL |   30 |
+| 109 | javeed | 47000 | manager   | 2024-01-01 |  101 |        NULL | NULL |
++-----+--------+-------+-----------+------------+------+-------------+------+
+6 rows in set (0.00 sec)
+
+mysql> select * from employee where comm <all (select comm from employee where ename ='Ravi' or ename ='TOM');
+Empty set (0.00 sec)
+
+mysql> select * from employee where dno = (select dno from dept where location ='hyderabad' or location ='Banglore');
+ERROR 1242 (21000): Subquery returns more than 1 row
+mysql> select * from employee where dno in (select dno from dept where location ='hyderabad' or location ='Banglore');
++-----+-------+-------+-----------+------------+------+-------------+------+
+| eid | ename | comm  | job       | doj        | mid  | salary_comm | dno  |
++-----+-------+-------+-----------+------------+------+-------------+------+
+| 101 | King  | 50000 | President | 2020-12-01 | NULL |        2000 |   10 |
+| 102 | Smith | 45000 | Manager   | 2021-09-23 |  101 |        3000 |   10 |
+| 104 | Tom   | 30000 | Developer | 2023-10-18 |  102 |        1000 |   10 |
+| 105 | Scott | 35000 | Developer | 2023-12-25 |  102 |        1000 |   10 |
++-----+-------+-------+-----------+------------+------+-------------+------+
+4 rows in set (0.00 sec)
+
+mysql> select * from employee where comm >(select sum(comm) from employee where job = 'tester' group by job);
++-----+-------+-------+-----------+------------+------+-------------+------+
+| eid | ename | comm  | job       | doj        | mid  | salary_comm | dno  |
++-----+-------+-------+-----------+------------+------+-------------+------+
+| 101 | King  | 50000 | President | 2020-12-01 | NULL |        2000 |   10 |
++-----+-------+-------+-----------+------------+------+-------------+------+
+1 row in set (0.00 sec)
+
+mysql> create table students (sid int unsigned , sname varchar(20) not null,
+    -> email varchar(20) unique,
+    -> country varchar(20
+    ->
+    -> ) default 'India',
+    -> constraint student_sid_pk primary key(sid)
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> desc students;
++---------+--------------+------+-----+---------+-------+
+| Field   | Type         | Null | Key | Default | Extra |
++---------+--------------+------+-----+---------+-------+
+| sid     | int unsigned | NO   | PRI | NULL    |       |
+| sname   | varchar(20)  | NO   |     | NULL    |       |
+| email   | varchar(20)  | YES  | UNI | NULL    |       |
+| country | varchar(20)  | YES  |     | India   |       |
++---------+--------------+------+-----+---------+-------+
+4 rows in set (0.01 sec)
+
+mysql> create table subject(subId int unique, subname varchar(25) not null,
+    -> marks int,
+    -> sid int unsigned,constraint subject_sid_fk foreign key(sid)  references students(sid)
+    -> );
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> create table student1( sid integer(4) primary key,
+    -> sname varchar(20) not null default 'not given',
+    -> dob date,
+    -> mobileno integer(10) unique,
+    -> gender char(1),
+    -> check (gender in('M','F'))
+    -> );
+Query OK, 0 rows affected, 2 warnings (0.08 sec)
+
+mysql> create table products(pid int , pname varchar(22), price  decimal, check (price >5000));
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> desc products;
++-------+---------------+------+-----+---------+-------+
+| Field | Type          | Null | Key | Default | Extra |
++-------+---------------+------+-----+---------+-------+
+| pid   | int           | YES  |     | NULL    |       |
+| pname | varchar(22)   | YES  |     | NULL    |       |
+| price | decimal(10,0) | YES  |     | NULL    |       |
++-------+---------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> insert into products values(1, 'mobile',20000);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> desc student1;
++----------+-------------+------+-----+-----------+-------+
+| Field    | Type        | Null | Key | Default   | Extra |
++----------+-------------+------+-----+-----------+-------+
+| sid      | int         | NO   | PRI | NULL      |       |
+| sname    | varchar(20) | NO   |     | not given |       |
+| dob      | date        | YES  |     | NULL      |       |
+| mobileno | int         | YES  | UNI | NULL      |       |
+| gender   | char(1)     | YES  |     | NULL      |       |
++----------+-------------+------+-----+-----------+-------+
+5 rows in set (0.01 sec)
+
+mysql> create table course(
+    -> cid integer(5) unique not null,
+    -> cname varchar(20) not null,
+    -> fee decimal(7),
+    -> sid integer(4) references student(sid),
+    -> constraint course_fee_cname_chk check(fee > 500 AND cname IN ('java', 'python','sql')
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '' at line 7
+mysql> create table course(
+    -> cid integer(5) unique not null,
+    -> cname varchar(20) not null,
+    -> fee decimal(7),
+    -> sid integer(4) references student(sid),
+    -> constraint course_fee_cname_chk check(fee > 500 AND cname IN ('java', 'python','sql')
+    -> ));
+Query OK, 0 rows affected, 2 warnings (0.02 sec)
+
+mysql> insert into course values(1,'MEGA',5000,);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1
+mysql> desc course;
++-------+--------------+------+-----+---------+-------+
+| Field | Type         | Null | Key | Default | Extra |
++-------+--------------+------+-----+---------+-------+
+| cid   | int          | NO   | PRI | NULL    |       |
+| cname | varchar(20)  | NO   |     | NULL    |       |
+| fee   | decimal(7,0) | YES  |     | NULL    |       |
+| sid   | int          | YES  |     | NULL    |       |
++-------+--------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> insert into student1 values(1,'MEGA', '2003-09-24',9500488895,'F');
+ERROR 1264 (22003): Out of range value for column 'mobileno' at row 1
+mysql> insert into student1 values(1,'MEGA', '2003-09-24','9500488895','F');
+ERROR 1264 (22003): Out of range value for column 'mobileno' at row 1
+mysql> insert into student1 values(1,'MEGA', '2003-09-24','95005','F');
+Query OK, 1 row affected (0.05 sec)
+
+mysql> insert into course values(101, 'Java',1000,1);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from course;
++-----+-------+------+------+
+| cid | cname | fee  | sid  |
++-----+-------+------+------+
+| 101 | Java  | 1000 |    1 |
++-----+-------+------+------+
+1 row in set (0.00 sec)
+
+mysql> select * from student1;
++-----+-------+------------+----------+--------+
+| sid | sname | dob        | mobileno | gender |
++-----+-------+------------+----------+--------+
+|   1 | MEGA  | 2003-09-24 |    95005 | F      |
++-----+-------+------------+----------+--------+
+1 row in set (0.00 sec)
+
+mysql> create table emp(
+    -> eid integer,
+    -> ename varchar(20),
+    -> salary double(7,2),
+    -> doj date,
+    -> primary key (eid,ename)
+    -> );
+Query OK, 0 rows affected, 1 warning (0.06 sec)
+
+mysql> create table department(
+    -> dno integer ,
+    -> dname varchar(20),location varchar(20),
+    -> eid integer,
+    -> ename varchar(20),
+    -> foreign key(eid,ename) references emp(eid,ename)
+    -> );
+Query OK, 0 rows affected (0.15 sec)
+
+mysql> insert into emp values (11,'Anil'30000,current_date);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '30000,current_date)' at line 1
+mysql> insert into emp values (11,'Anil',30000,current_date);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into department values(33,'Testing','Chennai',11,'Anil');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from emp;
++-----+-------+----------+------------+
+| eid | ename | salary   | doj        |
++-----+-------+----------+------------+
+|  11 | Anil  | 30000.00 | 2026-01-28 |
++-----+-------+----------+------------+
+1 row in set (0.00 sec)
+
+mysql> select * from department;
++------+---------+----------+------+-------+
+| dno  | dname   | location | eid  | ename |
++------+---------+----------+------+-------+
+|   33 | Testing | Chennai  |   11 | Anil  |
++------+---------+----------+------+-------+
+1 row in set (0.00 sec)
+
+mysql> create table persons( id int unique,
+    -> name varchar(200) not null,age int,
+    -> city varchar(255),
+    -> constraint chk_person check (age>=18 and city='Sandnes')
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> create table account(
+    -> acno int, type varchar(20),
+    -> id int,
+    -> foreign key(id) references persons(id) on delete cascase
+    -> );
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'cascase
+)' at line 4
+mysql> create table account(
+    -> acno int, type varchar(20),
+    -> id int,
+    -> foreign key(id) references persons(id) on delete cascade
+    -> );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> insert into persons  values(1010,'Richard',21,'Chennai');
+ERROR 3819 (HY000): Check constraint 'chk_person' is violated.
+mysql> insert into persons  values(1010,'Richard',21,'Sandnes');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> insert into account values(1213131, 'saving',1010);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from emp;
++-----+-------+----------+------------+
+| eid | ename | salary   | doj        |
++-----+-------+----------+------------+
+|  11 | Anil  | 30000.00 | 2026-01-28 |
++-----+-------+----------+------------+
+1 row in set (0.00 sec)
+
+mysql> select * from persons;
++------+---------+------+---------+
+| id   | name    | age  | city    |
++------+---------+------+---------+
+| 1010 | Richard |   21 | Sandnes |
++------+---------+------+---------+
+1 row in set (0.00 sec)
+
+mysql> select * from account;
++---------+--------+------+
+| acno    | type   | id   |
++---------+--------+------+
+| 1213131 | saving | 1010 |
++---------+--------+------+
+1 row in set (0.00 sec)
+
+mysql> desc student1;
++----------+-------------+------+-----+-----------+-------+
+| Field    | Type        | Null | Key | Default   | Extra |
++----------+-------------+------+-----+-----------+-------+
+| sid      | int         | NO   | PRI | NULL      |       |
+| sname    | varchar(20) | NO   |     | not given |       |
+| dob      | date        | YES  |     | NULL      |       |
+| mobileno | int         | YES  | UNI | NULL      |       |
+| gender   | char(1)     | YES  |     | NULL      |       |
++----------+-------------+------+-----+-----------+-------+
+5 rows in set (0.00 sec)
+
+mysql> desc course;
++-------+--------------+------+-----+---------+-------+
+| Field | Type         | Null | Key | Default | Extra |
++-------+--------------+------+-----+---------+-------+
+| cid   | int          | NO   | PRI | NULL    |       |
+| cname | varchar(20)  | NO   |     | NULL    |       |
+| fee   | decimal(7,0) | YES  |     | NULL    |       |
+| sid   | int          | YES  |     | NULL    |       |
++-------+--------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> desc persons;
++-------+--------------+------+-----+---------+-------+
+| Field | Type         | Null | Key | Default | Extra |
++-------+--------------+------+-----+---------+-------+
+| id    | int          | YES  | UNI | NULL    |       |
+| name  | varchar(200) | NO   |     | NULL    |       |
+| age   | int          | YES  |     | NULL    |       |
+| city  | varchar(255) | YES  |     | NULL    |       |
++-------+--------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> desc account;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| acno  | int         | YES  |     | NULL    |       |
+| type  | varchar(20) | YES  |     | NULL    |       |
+| id    | int         | YES  | MUL | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> desc emp;
++--------+-------------+------+-----+---------+-------+
+| Field  | Type        | Null | Key | Default | Extra |
++--------+-------------+------+-----+---------+-------+
+| eid    | int         | NO   | PRI | NULL    |       |
+| ename  | varchar(20) | NO   | PRI | NULL    |       |
+| salary | double(7,2) | YES  |     | NULL    |       |
+| doj    | date        | YES  |     | NULL    |       |
++--------+-------------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> desc department;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| dno      | int         | YES  |     | NULL    |       |
+| dname    | varchar(20) | YES  |     | NULL    |       |
+| location | varchar(20) | YES  |     | NULL    |       |
+| eid      | int         | YES  | MUL | NULL    |       |
+| ename    | varchar(20) | YES  |     | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql>

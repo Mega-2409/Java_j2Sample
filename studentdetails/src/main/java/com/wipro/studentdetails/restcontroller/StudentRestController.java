@@ -1,0 +1,42 @@
+package com.wipro.studentdetails.restcontroller;
+
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import com.wipro.studentdetails.dto.StudentDTO;
+import com.wipro.studentdetails.entity.Student;
+import com.wipro.studentdetails.service.IStudentService;
+
+@RestController
+@RequestMapping("/student")
+public class StudentRestController {
+
+ @Autowired
+ private IStudentService service;
+
+ @PostMapping("/add")
+ public Student add(@RequestBody StudentDTO dto){
+  return service.addStudent(dto);
+ }
+
+ @GetMapping("/{id}")
+ public Student get(@PathVariable int id){
+  return service.getStudent(id);
+ }
+
+ @GetMapping("/all")
+ public List<Student> all(){
+  return service.getAll();
+ }
+
+ @PutMapping("/update/{id}")
+ public Student update(@PathVariable int id,@RequestBody StudentDTO dto){
+  return service.updateStudent(id,dto);
+ }
+
+ @DeleteMapping("/delete/{id}")
+ public String delete(@PathVariable int id){
+  service.deleteStudent(id);
+  return "Deleted";
+ }
+}

@@ -1,0 +1,23 @@
+
+body{
+    background-color:blueviolet
+}
+
+
+input[type='text']{
+    color:aqua
+}
+
+.cls1{
+    background-color:pink;
+}
+
+input[type="number"]{
+    color:chartreuse
+}
+div{
+    width:300px;
+    border:15px solid green;
+    padding: 50px;
+    margin:20px;
+}

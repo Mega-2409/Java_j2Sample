@@ -1,0 +1,382 @@
+[32m2026-02-20 13:04:52.581[0;39m [INFO] com.wipro.restapi.RestapiMicroserviceApplication [main] Starting RestapiMicroserviceApplication using Java 21.0.9 with PID 10600 (C:\Users\Admin\eclipse-workspace\restapi_microservice\target\classes started by Admin in C:\Users\Admin\eclipse-workspace\restapi_microservice)
+[32m2026-02-20 13:04:52.586[0;39m [INFO] com.wipro.restapi.RestapiMicroserviceApplication [main] No active profile set, falling back to 1 default profile: "default"
+[32m2026-02-20 13:04:53.617[0;39m [INFO] org.springframework.data.repository.config.RepositoryConfigurationDelegate [main] Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+[32m2026-02-20 13:04:53.887[0;39m [INFO] org.springframework.data.repository.config.RepositoryConfigurationDelegate [main] Finished Spring Data repository scanning in 245 ms. Found 1 JPA repository interface.
+[32m2026-02-20 13:04:54.738[0;39m [INFO] org.springframework.boot.tomcat.TomcatWebServer [main] Tomcat initialized with port 8282 (http)
+[32m2026-02-20 13:04:54.758[0;39m [INFO] org.apache.catalina.core.StandardService [main] Starting service [Tomcat]
+[32m2026-02-20 13:04:54.759[0;39m [INFO] org.apache.catalina.core.StandardEngine [main] Starting Servlet engine: [Apache Tomcat/11.0.18]
+[32m2026-02-20 13:04:54.862[0;39m [INFO] org.springframework.boot.web.context.servlet.WebApplicationContextInitializer [main] Root WebApplicationContext: initialization completed in 2203 ms
+[32m2026-02-20 13:04:55.156[0;39m [INFO] org.hibernate.orm.jpa [main] HHH008540: Processing PersistenceUnitInfo [name: default]
+[32m2026-02-20 13:04:55.265[0;39m [INFO] org.hibernate.orm.core [main] HHH000001: Hibernate ORM core version 7.2.4.Final
+[32m2026-02-20 13:04:56.081[0;39m [INFO] org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo [main] No LoadTimeWeaver setup: ignoring JPA class transformer
+[32m2026-02-20 13:04:56.155[0;39m [INFO] com.zaxxer.hikari.HikariDataSource [main] HikariPool-1 - Starting...
+[32m2026-02-20 13:04:56.808[0;39m [INFO] com.zaxxer.hikari.pool.HikariPool [main] HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@468f2a6f
+[32m2026-02-20 13:04:56.810[0;39m [INFO] com.zaxxer.hikari.HikariDataSource [main] HikariPool-1 - Start completed.
+[32m2026-02-20 13:04:56.954[0;39m [INFO] org.hibernate.orm.connections.pooling [main] HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/product_db]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.44
+	Default catalog/schema: product_db/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+[32m2026-02-20 13:04:58.590[0;39m [INFO] org.hibernate.orm.core [main] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+[32m2026-02-20 13:04:58.916[0;39m [INFO] org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean [main] Initialized JPA EntityManagerFactory for persistence unit 'default'
+[32m2026-02-20 13:04:59.061[0;39m [INFO] org.springframework.data.jpa.repository.query.QueryEnhancerFactories [main] Hibernate is in classpath; If applicable, HQL parser will be used.
+[32m2026-02-20 13:04:59.278[0;39m [WARN] org.springframework.boot.jpa.autoconfigure.JpaBaseConfiguration$JpaWebConfiguration [main] spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+[32m2026-02-20 13:04:59.851[0;39m [WARN] org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration [main] 
+
+Using generated security password: d6cd9e21-3779-451e-908a-98d4a5537c08
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+[32m2026-02-20 13:04:59.920[0;39m [INFO] org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer [main] Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+[32m2026-02-20 13:05:00.267[0;39m [INFO] org.springframework.boot.tomcat.TomcatWebServer [main] Tomcat started on port 8282 (http) with context path '/'
+[32m2026-02-20 13:05:00.281[0;39m [INFO] com.wipro.restapi.RestapiMicroserviceApplication [main] Started RestapiMicroserviceApplication in 8.514 seconds (process running for 9.632)
+[32m2026-02-20 13:05:45.992[0;39m [INFO] org.springframework.boot.admin.SpringApplicationAdminMXBeanRegistrar$SpringApplicationAdmin [RMI TCP Connection(4)-127.0.0.1] Application shutdown requested.
+[32m2026-02-20 13:05:46.002[0;39m [INFO] org.springframework.boot.tomcat.GracefulShutdown [RMI TCP Connection(4)-127.0.0.1] Commencing graceful shutdown. Waiting for active requests to complete
+[32m2026-02-20 13:05:46.007[0;39m [INFO] org.springframework.boot.tomcat.GracefulShutdown [tomcat-shutdown] Graceful shutdown complete
+[32m2026-02-20 13:05:46.016[0;39m [INFO] org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean [RMI TCP Connection(4)-127.0.0.1] Closing JPA EntityManagerFactory for persistence unit 'default'
+[32m2026-02-20 13:05:46.020[0;39m [INFO] com.zaxxer.hikari.HikariDataSource [RMI TCP Connection(4)-127.0.0.1] HikariPool-1 - Shutdown initiated...
+[32m2026-02-20 13:05:46.034[0;39m [INFO] com.zaxxer.hikari.HikariDataSource [RMI TCP Connection(4)-127.0.0.1] HikariPool-1 - Shutdown completed.
+[32m2026-02-20 13:06:01.541[0;39m [INFO] com.wipro.restapi.RestapiMicroserviceApplication [main] Starting RestapiMicroserviceApplication using Java 21.0.9 with PID 1836 (C:\Users\Admin\eclipse-workspace\restapi_microservice\target\classes started by Admin in C:\Users\Admin\eclipse-workspace\restapi_microservice)
+[32m2026-02-20 13:06:01.547[0;39m [INFO] com.wipro.restapi.RestapiMicroserviceApplication [main] No active profile set, falling back to 1 default profile: "default"
+[32m2026-02-20 13:06:02.709[0;39m [INFO] org.springframework.data.repository.config.RepositoryConfigurationDelegate [main] Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+[32m2026-02-20 13:06:02.952[0;39m [INFO] org.springframework.data.repository.config.RepositoryConfigurationDelegate [main] Finished Spring Data repository scanning in 228 ms. Found 1 JPA repository interface.
+[32m2026-02-20 13:06:03.740[0;39m [INFO] org.springframework.boot.tomcat.TomcatWebServer [main] Tomcat initialized with port 8282 (http)
+[32m2026-02-20 13:06:03.761[0;39m [INFO] org.apache.catalina.core.StandardService [main] Starting service [Tomcat]
+[32m2026-02-20 13:06:03.762[0;39m [INFO] org.apache.catalina.core.StandardEngine [main] Starting Servlet engine: [Apache Tomcat/11.0.18]
+[32m2026-02-20 13:06:03.861[0;39m [INFO] org.springframework.boot.web.context.servlet.WebApplicationContextInitializer [main] Root WebApplicationContext: initialization completed in 2233 ms
+[32m2026-02-20 13:06:04.184[0;39m [INFO] org.hibernate.orm.jpa [main] HHH008540: Processing PersistenceUnitInfo [name: default]
+[32m2026-02-20 13:06:04.291[0;39m [INFO] org.hibernate.orm.core [main] HHH000001: Hibernate ORM core version 7.2.4.Final
+[32m2026-02-20 13:06:05.156[0;39m [INFO] org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo [main] No LoadTimeWeaver setup: ignoring JPA class transformer
+[32m2026-02-20 13:06:05.212[0;39m [INFO] com.zaxxer.hikari.HikariDataSource [main] HikariPool-1 - Starting...
+[32m2026-02-20 13:06:05.826[0;39m [INFO] com.zaxxer.hikari.pool.HikariPool [main] HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6a3a56de
+[32m2026-02-20 13:06:05.830[0;39m [INFO] com.zaxxer.hikari.HikariDataSource [main] HikariPool-1 - Start completed.
+[32m2026-02-20 13:06:05.983[0;39m [INFO] org.hibernate.orm.connections.pooling [main] HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/product_db]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.44
+	Default catalog/schema: product_db/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+[32m2026-02-20 13:06:07.603[0;39m [INFO] org.hibernate.orm.core [main] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+[32m2026-02-20 13:06:07.704[0;39m [INFO] org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean [main] Initialized JPA EntityManagerFactory for persistence unit 'default'
+[32m2026-02-20 13:06:07.845[0;39m [INFO] org.springframework.data.jpa.repository.query.QueryEnhancerFactories [main] Hibernate is in classpath; If applicable, HQL parser will be used.
+[32m2026-02-20 13:06:08.048[0;39m [WARN] org.springframework.boot.jpa.autoconfigure.JpaBaseConfiguration$JpaWebConfiguration [main] spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+[32m2026-02-20 13:06:08.602[0;39m [WARN] org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration [main] 
+
+Using generated security password: 6a7fecb9-6173-4e17-825d-eed47226ddda
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+[32m2026-02-20 13:06:08.660[0;39m [INFO] org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer [main] Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+[32m2026-02-20 13:06:08.975[0;39m [INFO] org.springframework.boot.tomcat.TomcatWebServer [main] Tomcat started on port 8282 (http) with context path '/'
+[32m2026-02-20 13:06:08.989[0;39m [INFO] com.wipro.restapi.RestapiMicroserviceApplication [main] Started RestapiMicroserviceApplication in 8.198 seconds (process running for 9.301)
+[32m2026-02-20 13:11:22.443[0;39m [INFO] org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/] [http-nio-8282-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+[32m2026-02-20 13:11:22.444[0;39m [INFO] org.springframework.web.servlet.DispatcherServlet [http-nio-8282-exec-1] Initializing Servlet 'dispatcherServlet'
+[32m2026-02-20 13:11:22.446[0;39m [INFO] org.springframework.web.servlet.DispatcherServlet [http-nio-8282-exec-1] Completed initialization in 2 ms
+[32m2026-02-20 13:13:55.659[0;39m [INFO] org.springframework.boot.admin.SpringApplicationAdminMXBeanRegistrar$SpringApplicationAdmin [RMI TCP Connection(11)-127.0.0.1] Application shutdown requested.
+[32m2026-02-20 13:13:55.664[0;39m [INFO] org.springframework.boot.tomcat.GracefulShutdown [RMI TCP Connection(11)-127.0.0.1] Commencing graceful shutdown. Waiting for active requests to complete
+[32m2026-02-20 13:13:55.671[0;39m [INFO] org.springframework.boot.tomcat.GracefulShutdown [tomcat-shutdown] Graceful shutdown complete
+[32m2026-02-20 13:13:55.678[0;39m [INFO] org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean [RMI TCP Connection(11)-127.0.0.1] Closing JPA EntityManagerFactory for persistence unit 'default'
+[32m2026-02-20 13:13:55.682[0;39m [INFO] com.zaxxer.hikari.HikariDataSource [RMI TCP Connection(11)-127.0.0.1] HikariPool-1 - Shutdown initiated...
+[32m2026-02-20 13:13:55.696[0;39m [INFO] com.zaxxer.hikari.HikariDataSource [RMI TCP Connection(11)-127.0.0.1] HikariPool-1 - Shutdown completed.
+[32m2026-02-20 13:14:10.398[0;39m [INFO] com.wipro.restapi.RestapiMicroserviceApplication [main] Starting RestapiMicroserviceApplication using Java 21.0.9 with PID 4544 (C:\Users\Admin\eclipse-workspace\restapi_microservice\target\classes started by Admin in C:\Users\Admin\eclipse-workspace\restapi_microservice)
+[32m2026-02-20 13:14:10.402[0;39m [INFO] com.wipro.restapi.RestapiMicroserviceApplication [main] No active profile set, falling back to 1 default profile: "default"
+[32m2026-02-20 13:14:11.436[0;39m [INFO] org.springframework.data.repository.config.RepositoryConfigurationDelegate [main] Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+[32m2026-02-20 13:14:11.679[0;39m [INFO] org.springframework.data.repository.config.RepositoryConfigurationDelegate [main] Finished Spring Data repository scanning in 224 ms. Found 1 JPA repository interface.
+[32m2026-02-20 13:14:12.529[0;39m [INFO] org.springframework.boot.tomcat.TomcatWebServer [main] Tomcat initialized with port 8282 (http)
+[32m2026-02-20 13:14:12.563[0;39m [INFO] org.apache.catalina.core.StandardService [main] Starting service [Tomcat]
+[32m2026-02-20 13:14:12.564[0;39m [INFO] org.apache.catalina.core.StandardEngine [main] Starting Servlet engine: [Apache Tomcat/11.0.18]
+[32m2026-02-20 13:14:12.673[0;39m [INFO] org.springframework.boot.web.context.servlet.WebApplicationContextInitializer [main] Root WebApplicationContext: initialization completed in 2213 ms
+[32m2026-02-20 13:14:12.966[0;39m [INFO] org.hibernate.orm.jpa [main] HHH008540: Processing PersistenceUnitInfo [name: default]
+[32m2026-02-20 13:14:13.059[0;39m [INFO] org.hibernate.orm.core [main] HHH000001: Hibernate ORM core version 7.2.4.Final
+[32m2026-02-20 13:14:13.905[0;39m [INFO] org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo [main] No LoadTimeWeaver setup: ignoring JPA class transformer
+[32m2026-02-20 13:14:13.961[0;39m [INFO] com.zaxxer.hikari.HikariDataSource [main] HikariPool-1 - Starting...
+[32m2026-02-20 13:14:14.558[0;39m [INFO] com.zaxxer.hikari.pool.HikariPool [main] HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6e617c0e
+[32m2026-02-20 13:14:14.560[0;39m [INFO] com.zaxxer.hikari.HikariDataSource [main] HikariPool-1 - Start completed.
+[32m2026-02-20 13:14:14.708[0;39m [INFO] org.hibernate.orm.connections.pooling [main] HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/product_db]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.44
+	Default catalog/schema: product_db/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+[32m2026-02-20 13:14:16.307[0;39m [INFO] org.hibernate.orm.core [main] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+[32m2026-02-20 13:14:16.427[0;39m [INFO] org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean [main] Initialized JPA EntityManagerFactory for persistence unit 'default'
+[32m2026-02-20 13:14:16.564[0;39m [INFO] org.springframework.data.jpa.repository.query.QueryEnhancerFactories [main] Hibernate is in classpath; If applicable, HQL parser will be used.
+[32m2026-02-20 13:14:16.772[0;39m [WARN] org.springframework.boot.jpa.autoconfigure.JpaBaseConfiguration$JpaWebConfiguration [main] spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+[32m2026-02-20 13:14:17.270[0;39m [WARN] org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration [main] 
+
+Using generated security password: b637c897-783f-4db4-82fc-e23773fae7de
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+[32m2026-02-20 13:14:17.330[0;39m [INFO] org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer [main] Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+[32m2026-02-20 13:14:17.669[0;39m [INFO] org.springframework.boot.tomcat.TomcatWebServer [main] Tomcat started on port 8282 (http) with context path '/'
+[32m2026-02-20 13:14:17.685[0;39m [INFO] com.wipro.restapi.RestapiMicroserviceApplication [main] Started RestapiMicroserviceApplication in 8.055 seconds (process running for 9.122)
+[32m2026-02-20 13:14:38.583[0;39m [INFO] org.springframework.boot.admin.SpringApplicationAdminMXBeanRegistrar$SpringApplicationAdmin [RMI TCP Connection(2)-127.0.0.1] Application shutdown requested.
+[32m2026-02-20 13:14:38.589[0;39m [INFO] org.springframework.boot.tomcat.GracefulShutdown [RMI TCP Connection(2)-127.0.0.1] Commencing graceful shutdown. Waiting for active requests to complete
+[32m2026-02-20 13:14:38.596[0;39m [INFO] org.springframework.boot.tomcat.GracefulShutdown [tomcat-shutdown] Graceful shutdown complete
+[32m2026-02-20 13:14:38.603[0;39m [INFO] org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean [RMI TCP Connection(2)-127.0.0.1] Closing JPA EntityManagerFactory for persistence unit 'default'
+[32m2026-02-20 13:14:38.606[0;39m [INFO] com.zaxxer.hikari.HikariDataSource [RMI TCP Connection(2)-127.0.0.1] HikariPool-1 - Shutdown initiated...
+[32m2026-02-20 13:14:38.615[0;39m [INFO] com.zaxxer.hikari.HikariDataSource [RMI TCP Connection(2)-127.0.0.1] HikariPool-1 - Shutdown completed.
+[32m2026-02-20 13:14:54.100[0;39m [INFO] com.wipro.restapi.RestapiMicroserviceApplication [main] Starting RestapiMicroserviceApplication using Java 21.0.9 with PID 10520 (C:\Users\Admin\eclipse-workspace\restapi_microservice\target\classes started by Admin in C:\Users\Admin\eclipse-workspace\restapi_microservice)
+[32m2026-02-20 13:14:54.105[0;39m [INFO] com.wipro.restapi.RestapiMicroserviceApplication [main] No active profile set, falling back to 1 default profile: "default"
+[32m2026-02-20 13:14:55.164[0;39m [INFO] org.springframework.data.repository.config.RepositoryConfigurationDelegate [main] Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+[32m2026-02-20 13:14:55.426[0;39m [INFO] org.springframework.data.repository.config.RepositoryConfigurationDelegate [main] Finished Spring Data repository scanning in 246 ms. Found 1 JPA repository interface.
+[32m2026-02-20 13:14:56.242[0;39m [INFO] org.springframework.boot.tomcat.TomcatWebServer [main] Tomcat initialized with port 8282 (http)
+[32m2026-02-20 13:14:56.269[0;39m [INFO] org.apache.catalina.core.StandardService [main] Starting service [Tomcat]
+[32m2026-02-20 13:14:56.270[0;39m [INFO] org.apache.catalina.core.StandardEngine [main] Starting Servlet engine: [Apache Tomcat/11.0.18]
+[32m2026-02-20 13:14:56.384[0;39m [INFO] org.springframework.boot.web.context.servlet.WebApplicationContextInitializer [main] Root WebApplicationContext: initialization completed in 2206 ms
+[32m2026-02-20 13:14:56.677[0;39m [INFO] org.hibernate.orm.jpa [main] HHH008540: Processing PersistenceUnitInfo [name: default]
+[32m2026-02-20 13:14:56.758[0;39m [INFO] org.hibernate.orm.core [main] HHH000001: Hibernate ORM core version 7.2.4.Final
+[32m2026-02-20 13:14:57.577[0;39m [INFO] org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo [main] No LoadTimeWeaver setup: ignoring JPA class transformer
+[32m2026-02-20 13:14:57.642[0;39m [INFO] com.zaxxer.hikari.HikariDataSource [main] HikariPool-1 - Starting...
+[32m2026-02-20 13:14:58.269[0;39m [INFO] com.zaxxer.hikari.pool.HikariPool [main] HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6a3a56de
+[32m2026-02-20 13:14:58.273[0;39m [INFO] com.zaxxer.hikari.HikariDataSource [main] HikariPool-1 - Start completed.
+[32m2026-02-20 13:14:58.409[0;39m [INFO] org.hibernate.orm.connections.pooling [main] HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/product_db]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.44
+	Default catalog/schema: product_db/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+[32m2026-02-20 13:15:00.098[0;39m [INFO] org.hibernate.orm.core [main] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+[32m2026-02-20 13:15:00.185[0;39m [INFO] org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean [main] Initialized JPA EntityManagerFactory for persistence unit 'default'
+[32m2026-02-20 13:15:00.325[0;39m [INFO] org.springframework.data.jpa.repository.query.QueryEnhancerFactories [main] Hibernate is in classpath; If applicable, HQL parser will be used.
+[32m2026-02-20 13:15:00.544[0;39m [WARN] org.springframework.boot.jpa.autoconfigure.JpaBaseConfiguration$JpaWebConfiguration [main] spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+[32m2026-02-20 13:15:01.046[0;39m [WARN] org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration [main] 
+
+Using generated security password: d941bcbe-46ee-43ad-9de4-7f0ef0f803eb
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+[32m2026-02-20 13:15:01.112[0;39m [INFO] org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer [main] Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+[32m2026-02-20 13:15:01.411[0;39m [INFO] org.springframework.boot.tomcat.TomcatWebServer [main] Tomcat started on port 8282 (http) with context path '/'
+[32m2026-02-20 13:15:01.426[0;39m [INFO] com.wipro.restapi.RestapiMicroserviceApplication [main] Started RestapiMicroserviceApplication in 8.136 seconds (process running for 9.221)
+[32m2026-02-20 13:24:12.458[0;39m [INFO] org.springframework.boot.admin.SpringApplicationAdminMXBeanRegistrar$SpringApplicationAdmin [RMI TCP Connection(13)-127.0.0.1] Application shutdown requested.
+[32m2026-02-20 13:24:12.831[0;39m [INFO] org.springframework.boot.tomcat.GracefulShutdown [RMI TCP Connection(13)-127.0.0.1] Commencing graceful shutdown. Waiting for active requests to complete
+[32m2026-02-20 13:24:12.945[0;39m [INFO] org.springframework.boot.tomcat.GracefulShutdown [tomcat-shutdown] Graceful shutdown complete
+[32m2026-02-20 13:24:13.091[0;39m [INFO] org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean [RMI TCP Connection(13)-127.0.0.1] Closing JPA EntityManagerFactory for persistence unit 'default'
+[32m2026-02-20 13:24:13.124[0;39m [INFO] com.zaxxer.hikari.HikariDataSource [RMI TCP Connection(13)-127.0.0.1] HikariPool-1 - Shutdown initiated...
+[32m2026-02-20 13:24:13.171[0;39m [INFO] com.zaxxer.hikari.HikariDataSource [RMI TCP Connection(13)-127.0.0.1] HikariPool-1 - Shutdown completed.
+[32m2026-02-20 13:24:31.229[0;39m [INFO] com.wipro.restapi.RestapiMicroserviceApplication [main] Starting RestapiMicroserviceApplication using Java 21.0.9 with PID 9988 (C:\Users\Admin\eclipse-workspace\restapi_microservice\target\classes started by Admin in C:\Users\Admin\eclipse-workspace\restapi_microservice)
+[32m2026-02-20 13:24:31.255[0;39m [INFO] com.wipro.restapi.RestapiMicroserviceApplication [main] No active profile set, falling back to 1 default profile: "default"
+[32m2026-02-20 13:24:32.656[0;39m [INFO] org.springframework.data.repository.config.RepositoryConfigurationDelegate [main] Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+[32m2026-02-20 13:24:32.898[0;39m [INFO] org.springframework.data.repository.config.RepositoryConfigurationDelegate [main] Finished Spring Data repository scanning in 225 ms. Found 1 JPA repository interface.
+[32m2026-02-20 13:24:33.784[0;39m [INFO] org.springframework.boot.tomcat.TomcatWebServer [main] Tomcat initialized with port 8282 (http)
+[32m2026-02-20 13:24:33.813[0;39m [INFO] org.apache.catalina.core.StandardService [main] Starting service [Tomcat]
+[32m2026-02-20 13:24:33.814[0;39m [INFO] org.apache.catalina.core.StandardEngine [main] Starting Servlet engine: [Apache Tomcat/11.0.18]
+[32m2026-02-20 13:24:33.926[0;39m [INFO] org.springframework.boot.web.context.servlet.WebApplicationContextInitializer [main] Root WebApplicationContext: initialization completed in 2583 ms
+[32m2026-02-20 13:24:34.247[0;39m [INFO] org.hibernate.orm.jpa [main] HHH008540: Processing PersistenceUnitInfo [name: default]
+[32m2026-02-20 13:24:34.336[0;39m [INFO] org.hibernate.orm.core [main] HHH000001: Hibernate ORM core version 7.2.4.Final
+[32m2026-02-20 13:24:35.221[0;39m [INFO] org.springframework.orm.jpa.persistenceunit.SpringPersistenceUnitInfo [main] No LoadTimeWeaver setup: ignoring JPA class transformer
+[32m2026-02-20 13:24:35.287[0;39m [INFO] com.zaxxer.hikari.HikariDataSource [main] HikariPool-1 - Starting...
+[32m2026-02-20 13:24:35.902[0;39m [INFO] com.zaxxer.hikari.pool.HikariPool [main] HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@522f0bb8
+[32m2026-02-20 13:24:35.905[0;39m [INFO] com.zaxxer.hikari.HikariDataSource [main] HikariPool-1 - Start completed.
+[32m2026-02-20 13:24:36.045[0;39m [INFO] org.hibernate.orm.connections.pooling [main] HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/product_db]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.44
+	Default catalog/schema: product_db/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+[32m2026-02-20 13:24:37.712[0;39m [INFO] org.hibernate.orm.core [main] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+[32m2026-02-20 13:24:37.813[0;39m [INFO] org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean [main] Initialized JPA EntityManagerFactory for persistence unit 'default'
+[32m2026-02-20 13:24:38.019[0;39m [INFO] org.springframework.data.jpa.repository.query.QueryEnhancerFactories [main] Hibernate is in classpath; If applicable, HQL parser will be used.
+[32m2026-02-20 13:24:38.231[0;39m [WARN] org.springframework.boot.jpa.autoconfigure.JpaBaseConfiguration$JpaWebConfiguration [main] spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+[32m2026-02-20 13:24:38.851[0;39m [WARN] org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration [main] 
+
+Using generated security password: 75b31dd8-0fdb-4fcb-8ce8-20ae306a99d7
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+[32m2026-02-20 13:24:38.917[0;39m [INFO] org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer [main] Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+[32m2026-02-20 13:24:39.211[0;39m [INFO] org.springframework.boot.tomcat.TomcatWebServer [main] Tomcat started on port 8282 (http) with context path '/'
+[32m2026-02-20 13:24:39.222[0;39m [INFO] com.wipro.restapi.RestapiMicroserviceApplication [main] Started RestapiMicroserviceApplication in 8.773 seconds (process running for 10.027)
+[32m2026-02-20 13:25:48.085[0;39m [INFO] c.w.r.RestapiMicroserviceApplication [main] Starting RestapiMicroserviceApplication using Java 21.0.9 with PID 6984 (C:\Users\Admin\eclipse-workspace\restapi_microservice\target\classes started by Admin in C:\Users\Admin\eclipse-workspace\restapi_microservice)
+[32m2026-02-20 13:25:48.089[0;39m [INFO] c.w.r.RestapiMicroserviceApplication [main] No active profile set, falling back to 1 default profile: "default"
+[32m2026-02-20 13:25:49.065[0;39m [INFO] o.s.d.r.c.RepositoryConfigurationDelegate [main] Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+[32m2026-02-20 13:25:49.314[0;39m [INFO] o.s.d.r.c.RepositoryConfigurationDelegate [main] Finished Spring Data repository scanning in 234 ms. Found 1 JPA repository interface.
+[32m2026-02-20 13:25:50.165[0;39m [INFO] o.s.b.t.TomcatWebServer [main] Tomcat initialized with port 8282 (http)
+[32m2026-02-20 13:25:50.188[0;39m [INFO] o.a.c.c.StandardService [main] Starting service [Tomcat]
+[32m2026-02-20 13:25:50.189[0;39m [INFO] o.a.c.c.StandardEngine [main] Starting Servlet engine: [Apache Tomcat/11.0.18]
+[32m2026-02-20 13:25:50.287[0;39m [INFO] o.s.b.w.c.s.WebApplicationContextInitializer [main] Root WebApplicationContext: initialization completed in 2126 ms
+[32m2026-02-20 13:25:50.579[0;39m [INFO] o.h.o.jpa [main] HHH008540: Processing PersistenceUnitInfo [name: default]
+[32m2026-02-20 13:25:50.677[0;39m [INFO] o.h.o.core [main] HHH000001: Hibernate ORM core version 7.2.4.Final
+[32m2026-02-20 13:25:51.493[0;39m [INFO] o.s.o.j.p.SpringPersistenceUnitInfo [main] No LoadTimeWeaver setup: ignoring JPA class transformer
+[32m2026-02-20 13:25:51.558[0;39m [INFO] c.z.h.HikariDataSource [main] HikariPool-1 - Starting...
+[32m2026-02-20 13:25:52.158[0;39m [INFO] c.z.h.p.HikariPool [main] HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3d7caf9c
+[32m2026-02-20 13:25:52.161[0;39m [INFO] c.z.h.HikariDataSource [main] HikariPool-1 - Start completed.
+[32m2026-02-20 13:25:52.315[0;39m [INFO] o.h.o.c.pooling [main] HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/product_db]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.44
+	Default catalog/schema: product_db/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+[32m2026-02-20 13:25:53.953[0;39m [INFO] o.h.o.core [main] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+[32m2026-02-20 13:25:54.044[0;39m [INFO] o.s.o.j.LocalContainerEntityManagerFactoryBean [main] Initialized JPA EntityManagerFactory for persistence unit 'default'
+[32m2026-02-20 13:25:54.172[0;39m [INFO] o.s.d.j.r.q.QueryEnhancerFactories [main] Hibernate is in classpath; If applicable, HQL parser will be used.
+[32m2026-02-20 13:25:54.376[0;39m [WARN] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration [main] spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+[32m2026-02-20 13:25:54.926[0;39m [WARN] o.s.b.s.a.UserDetailsServiceAutoConfiguration [main] 
+
+Using generated security password: ef2388e8-97dc-45c5-8f0f-6f8b875f68e6
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+[32m2026-02-20 13:25:55.014[0;39m [INFO] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer [main] Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+[32m2026-02-20 13:25:55.323[0;39m [WARN] o.s.b.w.s.s.c.AnnotationConfigServletWebServerApplicationContext [main] Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+[32m2026-02-20 13:25:55.330[0;39m [INFO] o.s.o.j.LocalContainerEntityManagerFactoryBean [main] Closing JPA EntityManagerFactory for persistence unit 'default'
+[32m2026-02-20 13:25:55.336[0;39m [INFO] c.z.h.HikariDataSource [main] HikariPool-1 - Shutdown initiated...
+[32m2026-02-20 13:25:55.346[0;39m [INFO] c.z.h.HikariDataSource [main] HikariPool-1 - Shutdown completed.
+[32m2026-02-20 13:25:55.359[0;39m [INFO] o.s.b.a.l.ConditionEvaluationReportLogger [main] 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+[32m2026-02-20 13:25:55.383[0;39m [ERROR] o.s.b.d.LoggingFailureAnalysisReporter [main] 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8282 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8282 or configure this application to listen on another port.
+
+[32m2026-02-20 13:26:02.246[0;39m [INFO] org.springframework.boot.admin.SpringApplicationAdminMXBeanRegistrar$SpringApplicationAdmin [RMI TCP Connection(5)-127.0.0.1] Application shutdown requested.
+[32m2026-02-20 13:26:02.252[0;39m [INFO] org.springframework.boot.tomcat.GracefulShutdown [RMI TCP Connection(5)-127.0.0.1] Commencing graceful shutdown. Waiting for active requests to complete
+[32m2026-02-20 13:26:02.258[0;39m [INFO] org.springframework.boot.tomcat.GracefulShutdown [tomcat-shutdown] Graceful shutdown complete
+[32m2026-02-20 13:26:02.265[0;39m [INFO] org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean [RMI TCP Connection(5)-127.0.0.1] Closing JPA EntityManagerFactory for persistence unit 'default'
+[32m2026-02-20 13:26:02.268[0;39m [INFO] com.zaxxer.hikari.HikariDataSource [RMI TCP Connection(5)-127.0.0.1] HikariPool-1 - Shutdown initiated...
+[32m2026-02-20 13:26:02.277[0;39m [INFO] com.zaxxer.hikari.HikariDataSource [RMI TCP Connection(5)-127.0.0.1] HikariPool-1 - Shutdown completed.
+[32m2026-02-20 13:26:37.274[0;39m [INFO] c.w.r.RestapiMicroserviceApplication [main] Starting RestapiMicroserviceApplication using Java 21.0.9 with PID 4324 (C:\Users\Admin\eclipse-workspace\restapi_microservice\target\classes started by Admin in C:\Users\Admin\eclipse-workspace\restapi_microservice)
+[32m2026-02-20 13:26:37.279[0;39m [INFO] c.w.r.RestapiMicroserviceApplication [main] No active profile set, falling back to 1 default profile: "default"
+[32m2026-02-20 13:26:38.334[0;39m [INFO] o.s.d.r.c.RepositoryConfigurationDelegate [main] Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+[32m2026-02-20 13:26:38.584[0;39m [INFO] o.s.d.r.c.RepositoryConfigurationDelegate [main] Finished Spring Data repository scanning in 230 ms. Found 1 JPA repository interface.
+[32m2026-02-20 13:26:39.407[0;39m [INFO] o.s.b.t.TomcatWebServer [main] Tomcat initialized with port 8282 (http)
+[32m2026-02-20 13:26:39.435[0;39m [INFO] o.a.c.c.StandardService [main] Starting service [Tomcat]
+[32m2026-02-20 13:26:39.436[0;39m [INFO] o.a.c.c.StandardEngine [main] Starting Servlet engine: [Apache Tomcat/11.0.18]
+[32m2026-02-20 13:26:39.547[0;39m [INFO] o.s.b.w.c.s.WebApplicationContextInitializer [main] Root WebApplicationContext: initialization completed in 2147 ms
+[32m2026-02-20 13:26:39.880[0;39m [INFO] o.h.o.jpa [main] HHH008540: Processing PersistenceUnitInfo [name: default]
+[32m2026-02-20 13:26:40.002[0;39m [INFO] o.h.o.core [main] HHH000001: Hibernate ORM core version 7.2.4.Final
+[32m2026-02-20 13:26:40.791[0;39m [INFO] o.s.o.j.p.SpringPersistenceUnitInfo [main] No LoadTimeWeaver setup: ignoring JPA class transformer
+[32m2026-02-20 13:26:40.846[0;39m [INFO] c.z.h.HikariDataSource [main] HikariPool-1 - Starting...
+[32m2026-02-20 13:26:41.444[0;39m [INFO] c.z.h.p.HikariPool [main] HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@75c0cd39
+[32m2026-02-20 13:26:41.446[0;39m [INFO] c.z.h.HikariDataSource [main] HikariPool-1 - Start completed.
+[32m2026-02-20 13:26:41.597[0;39m [INFO] o.h.o.c.pooling [main] HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/product_db]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.44
+	Default catalog/schema: product_db/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+[32m2026-02-20 13:26:43.264[0;39m [INFO] o.h.o.core [main] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+[32m2026-02-20 13:26:43.358[0;39m [INFO] o.s.o.j.LocalContainerEntityManagerFactoryBean [main] Initialized JPA EntityManagerFactory for persistence unit 'default'
+[32m2026-02-20 13:26:43.498[0;39m [INFO] o.s.d.j.r.q.QueryEnhancerFactories [main] Hibernate is in classpath; If applicable, HQL parser will be used.
+[32m2026-02-20 13:26:43.724[0;39m [WARN] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration [main] spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+[32m2026-02-20 13:26:44.245[0;39m [WARN] o.s.b.s.a.UserDetailsServiceAutoConfiguration [main] 
+
+Using generated security password: fb65fa04-3175-4b76-98a9-9ae771845280
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+[32m2026-02-20 13:26:44.313[0;39m [INFO] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer [main] Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+[32m2026-02-20 13:26:44.613[0;39m [INFO] o.s.b.t.TomcatWebServer [main] Tomcat started on port 8282 (http) with context path '/'
+[32m2026-02-20 13:26:44.624[0;39m [INFO] c.w.r.RestapiMicroserviceApplication [main] Started RestapiMicroserviceApplication in 8.094 seconds (process running for 9.211)
+[32m2026-02-20 13:27:07.836[0;39m [INFO] o.a.c.c.C.[.[.[/] [http-nio-8282-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+[32m2026-02-20 13:27:07.836[0;39m [INFO] o.s.w.s.DispatcherServlet [http-nio-8282-exec-1] Initializing Servlet 'dispatcherServlet'
+[32m2026-02-20 13:27:07.839[0;39m [INFO] o.s.w.s.DispatcherServlet [http-nio-8282-exec-1] Completed initialization in 3 ms
+[32m2026-02-20 13:39:31.978[0;39m [INFO] o.s.b.a.SpringApplicationAdminMXBeanRegistrar$SpringApplicationAdmin [RMI TCP Connection(16)-127.0.0.1] Application shutdown requested.
+[32m2026-02-20 13:39:31.985[0;39m [INFO] o.s.b.t.GracefulShutdown [RMI TCP Connection(16)-127.0.0.1] Commencing graceful shutdown. Waiting for active requests to complete
+[32m2026-02-20 13:39:31.990[0;39m [INFO] o.s.b.t.GracefulShutdown [tomcat-shutdown] Graceful shutdown complete
+[32m2026-02-20 13:39:31.996[0;39m [INFO] o.s.o.j.LocalContainerEntityManagerFactoryBean [RMI TCP Connection(16)-127.0.0.1] Closing JPA EntityManagerFactory for persistence unit 'default'
+[32m2026-02-20 13:39:31.999[0;39m [INFO] c.z.h.HikariDataSource [RMI TCP Connection(16)-127.0.0.1] HikariPool-1 - Shutdown initiated...
+[32m2026-02-20 13:39:32.009[0;39m [INFO] c.z.h.HikariDataSource [RMI TCP Connection(16)-127.0.0.1] HikariPool-1 - Shutdown completed.
+[32m2026-02-20 13:39:47.683[0;39m [INFO] c.w.r.RestapiMicroserviceApplication [main] Starting RestapiMicroserviceApplication using Java 21.0.9 with PID 9236 (C:\Users\Admin\eclipse-workspace\restapi_microservice\target\classes started by Admin in C:\Users\Admin\eclipse-workspace\restapi_microservice)
+[32m2026-02-20 13:39:47.687[0;39m [INFO] c.w.r.RestapiMicroserviceApplication [main] No active profile set, falling back to 1 default profile: "default"
+[32m2026-02-20 13:39:48.927[0;39m [INFO] o.s.d.r.c.RepositoryConfigurationDelegate [main] Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+[32m2026-02-20 13:39:49.158[0;39m [INFO] o.s.d.r.c.RepositoryConfigurationDelegate [main] Finished Spring Data repository scanning in 210 ms. Found 1 JPA repository interface.
+[32m2026-02-20 13:39:49.988[0;39m [INFO] o.s.b.t.TomcatWebServer [main] Tomcat initialized with port 8282 (http)
+[32m2026-02-20 13:39:50.008[0;39m [INFO] o.a.c.c.StandardService [main] Starting service [Tomcat]
+[32m2026-02-20 13:39:50.008[0;39m [INFO] o.a.c.c.StandardEngine [main] Starting Servlet engine: [Apache Tomcat/11.0.18]
+[32m2026-02-20 13:39:50.115[0;39m [INFO] o.s.b.w.c.s.WebApplicationContextInitializer [main] Root WebApplicationContext: initialization completed in 2348 ms
+[32m2026-02-20 13:39:50.439[0;39m [INFO] o.h.o.jpa [main] HHH008540: Processing PersistenceUnitInfo [name: default]
+[32m2026-02-20 13:39:50.527[0;39m [INFO] o.h.o.core [main] HHH000001: Hibernate ORM core version 7.2.4.Final
+[32m2026-02-20 13:39:51.286[0;39m [INFO] o.s.o.j.p.SpringPersistenceUnitInfo [main] No LoadTimeWeaver setup: ignoring JPA class transformer
+[32m2026-02-20 13:39:51.347[0;39m [INFO] c.z.h.HikariDataSource [main] HikariPool-1 - Starting...
+[32m2026-02-20 13:39:51.938[0;39m [INFO] c.z.h.p.HikariPool [main] HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6a3a56de
+[32m2026-02-20 13:39:51.941[0;39m [INFO] c.z.h.HikariDataSource [main] HikariPool-1 - Start completed.
+[32m2026-02-20 13:39:52.082[0;39m [INFO] o.h.o.c.pooling [main] HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/product_db]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.44
+	Default catalog/schema: product_db/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+[32m2026-02-20 13:39:53.717[0;39m [INFO] o.h.o.core [main] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+[32m2026-02-20 13:39:53.812[0;39m [INFO] o.s.o.j.LocalContainerEntityManagerFactoryBean [main] Initialized JPA EntityManagerFactory for persistence unit 'default'
+[32m2026-02-20 13:39:53.954[0;39m [INFO] o.s.d.j.r.q.QueryEnhancerFactories [main] Hibernate is in classpath; If applicable, HQL parser will be used.
+[32m2026-02-20 13:39:54.185[0;39m [WARN] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration [main] spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+[32m2026-02-20 13:39:54.736[0;39m [WARN] o.s.b.s.a.UserDetailsServiceAutoConfiguration [main] 
+
+Using generated security password: 51af59d1-aa07-4cfa-b783-3cc1eea5bdf7
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+[32m2026-02-20 13:39:54.797[0;39m [INFO] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer [main] Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+[32m2026-02-20 13:39:55.140[0;39m [INFO] o.s.b.t.TomcatWebServer [main] Tomcat started on port 8282 (http) with context path '/'
+[32m2026-02-20 13:39:55.154[0;39m [INFO] c.w.r.RestapiMicroserviceApplication [main] Started RestapiMicroserviceApplication in 8.303 seconds (process running for 9.428)
+[32m2026-02-20 13:40:45.943[0;39m [INFO] o.a.c.c.C.[.[.[/] [http-nio-8282-exec-1] Initializing Spring DispatcherServlet 'dispatcherServlet'
+[32m2026-02-20 13:40:45.944[0;39m [INFO] o.s.w.s.DispatcherServlet [http-nio-8282-exec-1] Initializing Servlet 'dispatcherServlet'
+[32m2026-02-20 13:40:45.946[0;39m [INFO] o.s.w.s.DispatcherServlet [http-nio-8282-exec-1] Completed initialization in 2 ms
+[32m2026-02-20 14:26:43.259[0;39m [INFO] o.s.b.a.SpringApplicationAdminMXBeanRegistrar$SpringApplicationAdmin [RMI TCP Connection(51)-127.0.0.1] Application shutdown requested.
+[32m2026-02-20 14:26:43.265[0;39m [INFO] o.s.b.t.GracefulShutdown [RMI TCP Connection(51)-127.0.0.1] Commencing graceful shutdown. Waiting for active requests to complete
+[32m2026-02-20 14:26:43.270[0;39m [INFO] o.s.b.t.GracefulShutdown [tomcat-shutdown] Graceful shutdown complete
+[32m2026-02-20 14:26:43.276[0;39m [INFO] o.s.o.j.LocalContainerEntityManagerFactoryBean [RMI TCP Connection(51)-127.0.0.1] Closing JPA EntityManagerFactory for persistence unit 'default'
+[32m2026-02-20 14:26:43.279[0;39m [INFO] c.z.h.HikariDataSource [RMI TCP Connection(51)-127.0.0.1] HikariPool-1 - Shutdown initiated...
+[32m2026-02-20 14:26:43.285[0;39m [INFO] c.z.h.HikariDataSource [RMI TCP Connection(51)-127.0.0.1] HikariPool-1 - Shutdown completed.
